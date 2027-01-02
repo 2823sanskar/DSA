@@ -1,0 +1,27 @@
+class Solution {
+    public boolean isValid(String s) {
+        Stack<Character> holder = new Stack<>();
+
+        for(int i = 0; i < s.length(); i++){
+            if(s.charAt(i) == '(' ||s.charAt(i) == '{' || s.charAt(i) == '['){
+                holder.push(s.charAt(i));
+            }
+            if(s.charAt(i) == ')' || s.charAt(i) == '}' ||s.charAt(i) == ']'){
+                if(holder.size() == 0){
+                    return false;
+                }
+                if(holder.peek() == '(' && s.charAt(i) == ')' ||
+                    holder.peek() == '[' && s.charAt(i) == ']' ||
+                    holder.peek() == '{' && s.charAt(i) == '}'){
+                    holder.pop();
+                }
+                else{
+                    return false;
+                }
+            }
+            
+        }
+        
+        return holder.isEmpty();
+    }
+}
